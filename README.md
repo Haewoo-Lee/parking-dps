@@ -47,7 +47,7 @@ Mean parking time over 20 seeds: DPS 28.3 s, Customized 35.5 s.
 
 ## Maneuver tracking by nonlinear MPC
 
-One rear-first parking maneuver: the Reeds–Shepp reference and its closed-loop tracking by a nonlinear MPC on the kinematic bicycle model.
+One rear-first parking maneuver, tracked by a nonlinear MPC on the kinematic bicycle model. All other spots are drawn as occupied (gray), as assumed when the maneuver is planned. The dashed blue path is the Reeds–Shepp reference and the orange path the one tracked by the MPC; the title shows the maximum deviation between them and the minimum gap to the parked cars.
 
 ![MPC tracking](media/mpc_single_vehicle.gif)
 
