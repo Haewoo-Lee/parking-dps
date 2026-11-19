@@ -14,12 +14,14 @@ When many automated vehicles enter a parking lot within a short time (e.g., vehi
 | purple | parking maneuver (Reeds–Shepp path) |
 | gray | parked |
 | red outline | spot assigned to a vehicle that is in the lot but has not parked yet |
+| light gray fill | spot already occupied when the episode starts (partially occupied lot) |
 
 The panel title shows the elapsed time, the number of parked vehicles, the **entrance queue** (vehicles that have
 arrived but cannot enter yet; they are not drawn), and the **mean parking time** (arrival to parked) of the vehicles
 parked so far, which at the last frame is the mean of the episode. The paper reports means over 20 episodes with
 different arrival seeds, given below each animation, so the numbers differ slightly. `playback ×N` is the speed-up
-relative to real time.
+relative to real time. In the comparison with a known next arrival, the title also shows the time until the next
+vehicle is due (0 while vehicles are queuing at the entrance).
 
 ## Whole lot, 340 vehicles, mean headway 4 s
 
@@ -44,6 +46,22 @@ In light traffic, DPS uses spots at an intermediate distance with gaps between c
 ![zones A-C, 30 vehicles](media/abc_30x16_custom_vs_dps.gif)
 
 Mean parking time over 20 seeds: DPS 27.6 s, Customized 35.5 s.
+
+## Partially occupied lot: 50% occupied, 100 vehicles, mean headway 5 s
+
+Customized, Random, and DPS on the whole lot with half of the spots occupied at the start (light gray). The policy was trained on an empty lot; it only sees the current set of free spots. Customized follows its fixed row order and sends consecutive vehicles to the few free spots left in its preferred rows, so a queue builds up at the entrance; DPS keeps spreading consecutive vehicles over different aisles.
+
+![partially occupied lot](media/preocc50_100x5_three.gif)
+
+Mean parking time over 20 seeds: DPS 35.6 s, Random 53.9 s (best baseline), Customized 74.2 s.
+
+## Known arrival time of the next vehicle: zones A–C, 30 vehicles, mean headway 32 s
+
+DPS (top) does not know when the next vehicle arrives and keeps spots free between consecutive targets for vehicles that may follow. The extension (bottom) also uses the time until the next arrival, which is shown in the title: when the next vehicle is far off, it sends the vehicle to a spot near the entrance instead of keeping spacing. This very light demand is outside the conditions of the paper (mean headways of 4–16 s) and is shown here because the difference is easy to see.
+
+![known next arrival](media/abc_30x32_dps_vs_known.gif)
+
+Mean parking time over 20 seeds: DPS 28.1 s, with known next arrival 24.9 s.
 
 ## Maneuver tracking by nonlinear MPC
 
