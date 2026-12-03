@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these animations or results, please cite the paper below."
+title: "Interaction-Aware Parking Spot Assignment for Automated Vehicle Fleets via Direct Policy Search"
+authors:
+  - family-names: Lee
+    given-names: Haewoo
+  - family-names: Kim
+    given-names: Seungtaek
+  - family-names: Lim
+    given-names: Chaeho
+  - family-names: Choi
+    given-names: Seibum Ben
+repository-code: "https://github.com/Haewoo-Lee/parking-dps"
+preferred-citation:
+  type: article
+  title: "Interaction-Aware Parking Spot Assignment for Automated Vehicle Fleets via Direct Policy Search"
+  authors:
+    - family-names: Lee
+      given-names: Haewoo
+    - family-names: Kim
+      given-names: Seungtaek
+    - family-names: Lim
+      given-names: Chaeho
+    - family-names: Choi
+      given-names: Seibum Ben
+  journal: "arXiv preprint arXiv:2612.02973"
+  year: 2026
+  doi: "10.48550/arXiv.2612.02973"
+  url: "https://arxiv.org/abs/2612.02973"

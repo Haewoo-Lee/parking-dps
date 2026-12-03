@@ -1,6 +1,6 @@
 # Interaction-Aware Parking Spot Assignment for Automated Vehicle Fleets via Direct Policy Search
 
-Animations accompanying the paper (preprint link will be added here).
+Animations accompanying the paper (preprint: [arXiv:2612.02973](https://arxiv.org/abs/2612.02973); submitted to IEEE Transactions on Intelligent Transportation Systems).
 
 When many automated vehicles enter a parking lot within a short time (e.g., vehicles unloaded at a port terminal or arriving before an event), the spot assigned to one vehicle delays the vehicles behind it: its maneuver blocks the aisle, and following vehicles must yield or wait at the entrance. We optimize an interpretable assignment cost with 13 parameters directly on the mean parking time of the whole fleet, using the cross-entropy method. The resulting policy (**DPS**) keeps consecutive targets about four spots apart, avoids the routes of other vehicles, and fills the lot from far to near when it is about to become full.
 
@@ -75,4 +75,13 @@ The lot layout follows the Dragon Lake Parking (DLP) dataset ([link](https://sit
 
 ## Citation
 
-Will be added with the preprint.
+If you find this work useful, please cite:
+
+```bibtex
+@article{lee2026parking,
+  title   = {Interaction-Aware Parking Spot Assignment for Automated Vehicle Fleets via Direct Policy Search},
+  author  = {Lee, Haewoo and Kim, Seungtaek and Lim, Chaeho and Choi, Seibum Ben},
+  journal = {arXiv preprint arXiv:2612.02973},
+  year    = {2026}
+}
+```
